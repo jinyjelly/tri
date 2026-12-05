@@ -969,7 +969,7 @@ async function showQR(pin) {
 }
 
 // ---------- 월드 맵 (걸어 다니는 모험) ----------
-const TS = 16, VW = 11, VH = 9, MAINW = 31, MW = 45, MH = 56, MAPV = 3;
+const TS = 16, VW = 11, VH = 9, MAINW = 31, MW = 45, MH = 56, MAPV = 4;
 const GATES = { 1: [5, 39], 2: [25, 25], 3: [5, 11], 4: [15, 3] };
 const SPAWN = { x: 15, y: 52, dir: 'up' };
 const ZONES = [
@@ -987,7 +987,7 @@ const zoneAt = (y, x) => (x !== undefined && x >= MAINW && y >= 40) ? (y <= 46 ?
 const HOUSES = [{ x: 3, y: 47, w: 5, h: 3, roof: '#c0703a', roof2: '#d0844a' }, { x: 22, y: 47, w: 5, h: 3, roof: '#2a5ad0', roof2: '#3a6ae0' }];
 const FOUNTAIN = { x: 17, y: 52 };
 const TXT = {
-  village: ['🏜️ <b>사인 오아시스 마을</b>', '다리를 건너 북쪽으로 가면 사인 스핑크스가 사막 입구를 지키고 있어요.', '⚠️ 보스들은 결계에 싸여 있어요. 그 지역에 숨겨진 <b>💎 태양 수정 3개</b>를 모아야 결계가 풀려요.', '사막과 협곡은 미로처럼 길이 얽혀 있어요. 막다른 길에는 보물상자가 숨어 있을지도!', '길을 잃으면 <b>START → 🗺️ 지도</b>를 열어 보세요.', '☀️ 광장의 해시계를 봐요! 막대와 그림자가 직각삼각형을 만들어요.', '🏠 마을 집들은 들어가 볼 수 있어요. 집 안 물건을 <b>A 버튼</b>으로 조사해 보세요!'],
+  village: ['🏜️ <b>사인 오아시스 마을</b>', '마을 왼쪽 길을 따라 북쪽으로 가면 사인 스핑크스가 사막 입구를 지키고 있어요.', '⚠️ 보스들은 결계에 싸여 있어요. 그 지역에 숨겨진 <b>💎 태양 수정 3개</b>를 모아야 결계가 풀려요.', '사막과 협곡은 미로처럼 길이 얽혀 있어요. 막다른 길에는 보물상자가 숨어 있을지도!', '길을 잃으면 <b>START → 🗺️ 지도</b>를 열어 보세요.', '☀️ 광장의 해시계를 봐요! 막대와 그림자가 직각삼각형을 만들어요.', '🏠 마을 집들은 들어가 볼 수 있어요. 집 안 물건을 <b>A 버튼</b>으로 조사해 보세요!'],
   c1: ['📘 <b>삼각비 비석</b>', '∠C = 90°인 직각삼각형 ABC에서', 'sin A = (높이) ÷ (빗변) = BC/AB', 'cos A = (밑변) ÷ (빗변) = AC/AB', 'tan A = (높이) ÷ (밑변) = BC/AC<br>삼각형의 크기가 달라도 각이 같으면 삼각비는 같아요!'],
   w1: ['⚠️ 이 앞 사막 입구를 <b>사인 스핑크스</b>가 막고 있다!'],
   c2: ['📗 <b>특수각 비석</b>', 'sin: 30° → 1/2, 45° → √2/2, 60° → √3/2', 'cos: 30° → √3/2, 45° → √2/2, 60° → 1/2', 'tan: 30° → √3/3, 45° → 1, 60° → √3', 'sin 0° = 0, cos 0° = 1, sin 90° = 1, cos 90° = 0'],
@@ -998,10 +998,10 @@ const TXT = {
 };
 let SIGNS = {};
 const NPCS = [
-  { x: 13, y: 51, name: '촌장', look: { shirt: '#2a5ad0', hair: '#e8e8e8' }, talk: () => [`어서 오너라, <b>${esc(S.name)}</b>!`, '요즘 북쪽 사막에 <b>파라오의 군대</b>가 깨어나 길을 막고 있단다.', '다리를 건너 오아시스, 선인장 사막, 피라미드 협곡을 지나 파라오의 신전까지 가 주겠니? 사막과 협곡은 미로 같으니 조심하렴.', '보스들은 결계에 싸여 있단다. 지역마다 숨겨진 <b>💎 태양 수정 3개</b>를 찾아야 싸울 수 있어. 수정은 <b>수정 고양이</b>가 지키고 있지.', '참, 사서에게 가면 오답 노트를 볼 수 있고, 펫 상인에게서는 펫 알을 살 수 있단다.'] },
+  { x: 13, y: 51, name: '촌장', look: { shirt: '#2a5ad0', hair: '#e8e8e8' }, talk: () => [`어서 오너라, <b>${esc(S.name)}</b>!`, '요즘 북쪽 사막에 <b>파라오의 군대</b>가 깨어나 길을 막고 있단다.', '오아시스를 지나 선인장 사막, 피라미드 협곡을 지나 파라오의 신전까지 가 주겠니? 사막과 협곡은 미로 같으니 조심하렴.', '보스들은 결계에 싸여 있단다. 지역마다 숨겨진 <b>💎 태양 수정 3개</b>를 찾아야 싸울 수 있어. 수정은 <b>수정 고양이</b>가 지키고 있지.', '참, 사서에게 가면 오답 노트를 볼 수 있고, 펫 상인에게서는 펫 알을 살 수 있단다.'] },
   { x: 25, y: 51, name: '펫 상인', look: { shirt: '#d08a2a', hair: '#5a3a1a' }, talk: () => ['알 하나에 코인 100개! 어떤 펫이 나올까?'], act: () => petPage() },
   { x: 5, y: 51, name: '사서', look: { shirt: '#4a7bd0', hair: '#2a2a2a', style: 'long' }, talk: () => ['틀린 문제는 전부 오답 노트에 적어 두었어. 복습하고 가렴!'], act: () => notePage() },
-  { x: 17, y: 46, name: '꼬마', look: { shirt: '#e05a8a', hair: '#3a2a1a', style: 'pig' }, talk: () => ['왼쪽 흙집은 <b>대추야자 할머니 댁</b>, 오른쪽 파란 지붕은 <b>측량 박사 연구실</b>이야. 문 앞에서 ▲ 누르면 들어갈 수 있어!', '오아시스 강은 헤엄쳐서 못 건너! 오른쪽 다리로 건너야 해.', '덤불이랑 마을 구석에서 뭔가 반짝이는 걸 봤어! 그게 수정인가?', '진한 덤불에 들어가면 야생 몬스터가 튀어나와. 잡으면 경험치랑 코인을 줘!'] },
+  { x: 17, y: 46, name: '꼬마', look: { shirt: '#e05a8a', hair: '#3a2a1a', style: 'pig' }, talk: () => ['위쪽 흙집은 <b>대추야자 할머니 댁</b>, 아래쪽 파란 지붕은 <b>측량 박사 연구실</b>이야. 문 앞에서 ▲ 누르면 들어갈 수 있어!', '오아시스 연못은 마을의 보물이야. 들어가면 안 돼!', '덤불이랑 마을 구석에서 뭔가 반짝이는 걸 봤어! 그게 수정인가?', '진한 덤불에 들어가면 야생 몬스터가 튀어나와. 잡으면 경험치랑 코인을 줘!'] },
   { x: 35, y: 43, name: '대추야자 할머니', look: { shirt: '#c0802a', hair: '#f0f0f0', style: 'long' }, talk: () => grannyTalk(), act: () => grannyAct() },
   { x: 39, y: 50, name: '측량 박사', look: { shirt: '#f4f4f4', hair: '#8a8a8a', style: 'spiky' }, talk: () => profTalk() },
   { x: 15, y: 32, name: '사막 상인', look: { shirt: '#c0402a', hair: '#3a2a1a', style: 'cap', cap: '#ffffff' }, talk: () => ['이 사막은 길이 꼬불꼬불해서 다들 헤매지.', 'sin 30°, cos 60°는 둘 다 1/2! 30°와 60°는 서로 짝꿍이야.', '특수각 미라는 사막 오른쪽 위 끝에 있어.', '동굴에는 황금 쇠똥구리몬 같은 희귀 몬스터가 산다는 소문이…'] },
@@ -1017,8 +1017,31 @@ const MON = {
 };
 function srng(seed) { return () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }; }
 let MAP = null;
+const LAYOUT = { seed: 14142136, tr: [40, 43], village: ["TT..=2..,,,,,......r..,,,,,XT",
+    "T...=...,,,,,..K...rr.,,,,,.T",
+    "....======================...",
+    "r...=......r....=.......,,,.r",
+    "..T.=.~~~~~~~~..=..HHHHH...T.",
+    ".3..=~~~~~~~~~~.=..HHHHH.....",
+    "..T.=~~~~~~~~~~.=..HHHHH..K..",
+    "....=.~~~~~~~~..=======..B...",
+    "T...=..T....T...=....L......T",
+    "....=....,,,....=.....HHHHH..",
+    "..C.=....,,,..UU=..A..HHHHH..",
+    "....=.........UU=...1.HHHHH..",
+    "f...==========@=========...f.",
+    "..T....D.......L......T....K.",
+    "T..r....rr.....,,,,....r...TT"],
+  castle(set, rect, sign) {
+  rect(0, 0, MAINW, 11, 'C');
+  for (let y = 9; y <= 10; y++) set(5, y, 'c'); for (let x = 5; x <= 25; x++) set(x, 9, 'c'); for (let y = 6; y <= 9; y++) set(25, y, 'c');
+  rect(8, 5, 18, 2, 'c'); for (let x = 8; x <= 25; x++) set(x, 6, '='); set(15, 4, '='); rect(12, 2, 7, 2, 'c'); set(15, 2, '=');
+  for (const x of [10, 13, 17, 20, 23]) set(x, 5, 'P'); set(12, 2, 'P'); set(18, 2, 'P');
+  rect(2, 2, 4, 3, 'c'); for (let x = 4; x <= 7; x++) set(x, 5, 'c'); set(2, 2, 'X');
+  sign(6, 10, 'c4');
+  } };
 function buildMap() {
-  const g = Array.from({ length: MH }, () => Array(MW).fill('.')), rnd = srng(20261119);
+  const g = Array.from({ length: MH }, () => Array(MW).fill('.')), rnd = srng(LAYOUT.seed);
   const set = (x, y, c) => { if (x >= 0 && y >= 0 && x < MW && y < MH) g[y][x] = c; };
   const rect = (x0, y0, w, h, c) => { for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) set(x, y, c); };
   const shuf = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -1052,32 +1075,30 @@ function buildMap() {
     if (ks.length < 3) { const far = shuf(open.filter(([x, y]) => g[y][x] !== 'X' && Math.abs(x - inX) + Math.abs(y - inY) > 12 && Math.abs(x - outX) + Math.abs(y - outY) > 4 && !(x === 29 && y === 37) && !(Math.abs(x - 15) <= 2 && Math.abs(y - (clear[1] + 1)) <= 1))); ks = ks.concat(far.slice(0, 3 - ks.length)); }
     ks.forEach(([x, y]) => set(x, y, 'K'));
   }
-  // ---- 마왕성 ----
-  rect(0, 0, MAINW, 11, 'C');
-  rect(11, 2, 9, 4, 'c'); for (let y = 2; y <= 7; y++) set(15, y, '='); set(12, 3, 'P'); set(18, 3, 'P'); set(12, 5, 'P'); set(18, 5, 'P');
-  for (let y = 6; y <= 10; y++) set(5, y, 'c'); for (let x = 5; x <= 25; x++) set(x, 8, 'c'); for (let y = 6; y <= 8; y++) set(25, y, 'c'); for (let x = 16; x <= 25; x++) set(x, 6, 'c');
-  rect(3, 2, 5, 4, 'c'); set(5, 2, 'X'); set(3, 5, 'P'); set(7, 5, 'P');
-  sign(6, 9, 'c4');
+  // ---- 성 (게임마다 다른 구조) ----
+  LAYOUT.castle(set, rect, sign);
   // ---- 협곡 (y 12~24), 숲 (y 26~38) ----
   maze(12, 'r', 25, 24, 5, 12, [13, 17]);
   maze(26, 'T', 5, 38, 25, 26, [13, 31]);
   sign(26, 24, 'c3'); sign(6, 12, 'w3'); sign(6, 38, 'c2'); sign(24, 26, 'w2');
-  // ---- 들판·마을 (y 40~54) ----
-  rect(1, 40, MAINW - 2, 15, '.');
-  rect(2, 42, 8, 2, ','); rect(11, 40, 6, 2, ','); rect(22, 40, 6, 3, ',');
-  rect(1, 44, MAINW - 2, 2, '~'); set(19, 44, 'b'); set(19, 45, 'b');
-  for (let y = 41; y <= 43; y++) set(19, y, '='); for (let x = 5; x <= 19; x++) set(x, 41, '='); set(5, 40, '=');
-  for (let y = 46; y <= 51; y++) set(19, y, '='); rect(3, 51, MAINW - 6, 1, '='); for (let y = 52; y <= 53; y++) set(15, y, '=');
-  for (let y = 46; y <= 54; y++) for (let x = 1; x < MAINW - 1; x++) if (g[y][x] === '.' && rnd() < .07) set(x, y, 'f');
-  for (const [x, y] of [[1, 40], [2, 40], [29, 43], [28, 43], [12, 43], [1, 46], [29, 46], [1, 54], [29, 54], [10, 47], [11, 47], [28, 40], [29, 40]]) set(x, y, 'T');
-  set(29, 41, 'X');
-  for (const h of HOUSES) rect(h.x, h.y, h.w, h.h, 'H');
-  sign(14, 50, 'village'); sign(7, 40, 'w1'); sign(20, 42, 'c1');
+  // ---- 마을 (게임마다 다른 배치: LAYOUT.village) ----
+  { const V = LAYOUT.village, hs = [], seenH = new Set(), npcAt = {};
+    rect(1, 40, MAINW - 2, 15, '.');
+    for (let r = 0; r < V.length; r++) for (let c = 0; c < V[r].length; c++) { const x = c + 1, y = 40 + r, ch = V[r][c];
+      if (ch === 'H') { set(x, y, 'H'); if (!seenH.has(x + ',' + y)) { hs.push([x, y]); for (let a = 0; a < 5; a++) for (let b = 0; b < 3; b++) seenH.add((x + a) + ',' + (y + b)); } }
+      else if (ch === '@') { set(x, y, '='); SPAWN.x = x; SPAWN.y = y; }
+      else if ('ABCD'.includes(ch)) { set(x, y, '.'); npcAt[ch] = [x, y]; }
+      else if (ch === '1') sign(x, y, 'village'); else if (ch === '2') sign(x, y, 'w1'); else if (ch === '3') sign(x, y, 'c1');
+      else if (ch === 'U') { set(x, y, 'U'); if (V[r][c - 1] !== 'U' && !(r > 0 && V[r - 1][c] === 'U')) { FOUNTAIN.x = x; FOUNTAIN.y = y; } }
+      else set(x, y, ch); }
+    hs.forEach(([x, y], i) => { if (HOUSES[i]) { HOUSES[i].x = x; HOUSES[i].y = y; } if (ROOMS[i]) { ROOMS[i].door = [x + 2, y + 2]; ROOMS[i].out = [x + 2, y + 3]; } });
+    const nm = { A: '촌장', B: '펫 상인', C: '사서', D: '꼬마' }; for (const k in npcAt) { const n = NPCS.find(q => q.name === nm[k]); if (n) { n.x = npcAt[k][0]; n.y = npcAt[k][1]; } }
+    for (let y = 44; y <= 54; y++) for (let x = 1; x < MAINW - 1; x++) if (g[y][x] === '.' && rnd() < .05) set(x, y, 'f');
+  }
   // ---- 테두리와 지역 경계 ----
   rect(0, MH - 1, MAINW, 1, 'T'); rect(0, 0, 1, MH, 'T'); rect(MAINW - 1, 0, 1, MH, 'T'); rect(0, 0, 1, 11, 'C'); rect(MAINW - 1, 0, 1, 11, 'C');
   rect(0, 11, MAINW, 1, 'r'); rect(0, 25, MAINW, 1, 'T'); rect(0, 39, MAINW, 1, 'T');
   // 들판 수정 3개
-  set(3, 43, 'K'); set(27, 42, 'K'); set(28, 53, 'K');
   // ---- 지도 바깥(오른쪽) 산지 + 비밀 동굴 ----
   for (let y = 0; y < MH; y++) for (let x = MAINW; x < MW; x++) g[y][x] = y <= 10 ? 'C' : y <= 24 ? 'r' : 'T';
   rect(34, 13, MW - 34, 25, 'w');
@@ -1105,8 +1126,6 @@ function buildMap() {
   set(34, 49, 'p'); set(36, 50, 'J'); set(37, 50, 'J'); set(42, 50, 'V'); set(34, 52, 'd'); set(42, 52, 'j');
   for (const id in GATES) { const [x, y] = GATES[id]; set(x, y, id == 4 ? '=' : '.'); }
   for (const n of NPCS) set(n.x, n.y, g[n.y][n.x] === '=' ? '=' : g[n.y][n.x] === 'o' ? 'o' : '.');
-  for (const [x, y] of [[17, 52], [18, 52], [17, 53], [18, 53]]) set(x, y, 'U');
-  for (const [x, y] of [[9, 50], [21, 50], [12, 46]]) set(x, y, 'L');
   TRAINERS = pickTrainers(g, rnd);
   return g;
 }
@@ -1135,7 +1154,7 @@ function pickTrainers(g, rnd) {
   const reach = (bx, by) => { const seen = new Set([SPAWN.x + ',' + SPAWN.y]), q = [[SPAWN.x, SPAWN.y]];
     while (q.length) { const [x, y] = q.pop(); for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + a, ny = y + b, k = nx + ',' + ny; if (seen.has(k) || (nx === bx && ny === by) || blockedT(nx, ny)) continue; seen.add(k); q.push([nx, ny]); } } return seen.size; };
   const base = reach(-1, -1), out = [], dirs = Object.keys(DIRS);
-  const areas = [[1, 1, 29, 40, 43], [2, 1, 29, 26, 38], [3, 1, 29, 12, 24], [5, 35, 43, 13, 37]];
+  const areas = [[1, 1, 29, LAYOUT.tr[0], LAYOUT.tr[1]], [2, 1, 29, 26, 38], [3, 1, 29, 12, 24], [5, 35, 43, 13, 37]];
   for (const [zid, x0, x1, y0, y1] of areas) {
     const want = TR_DATA[zid].length, cand = [];
     for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
